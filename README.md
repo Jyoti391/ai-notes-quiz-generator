@@ -8,7 +8,10 @@
 
 Turn photos of your class notes into a **study pack** in seconds: a clean summary, an audio version you can listen to, and an **interactive quiz** that checks your answers and explains each one.
 
-<!-- LIVE_DEMO -->
+<p align="center">
+  <a href="https://ai-notes-quiz.streamlit.app"><img src="https://static.streamlit.io/badges/streamlit_badge_black_white.svg" alt="Open in Streamlit" /></a>
+  &nbsp;<b><a href="https://ai-notes-quiz.streamlit.app">▶ Live demo: ai-notes-quiz.streamlit.app</a></b>
+</p>
 
 | Start screen | Summary | Quiz with score |
 | :---: | :---: | :---: |
