@@ -105,3 +105,7 @@ header[data-testid="stHeader"] { background: transparent; }
 .app-footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid rgba(148,163,184,.25);
   color: var(--ink-soft); font-size: .85rem; text-align: center; }
 .app-footer a { color: var(--brand); text-decoration: none; font-weight: 600; }
+
+/* hide Streamlit's heading anchor links inside custom cards */
+.hero [data-testid="stHeaderActionElements"], .step [data-testid="stHeaderActionElements"],
+.score [data-testid="stHeaderActionElements"] { display: none; }
