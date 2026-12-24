@@ -20,14 +20,19 @@ class Settings:
     model: str = DEFAULT_MODEL
 
 
-def load_settings() -> Settings:
-    """Load settings, failing with a clear message if the API key is missing."""
+def server_api_key() -> str:
+    """The key configured by whoever hosts the app (environment or .env), or ''."""
     load_dotenv()
-    api_key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not api_key:
+    return os.getenv("GEMINI_API_KEY", "").strip()
+
+
+def load_settings(api_key: str | None = None) -> Settings:
+    """Build settings. `api_key` (e.g. typed by the user) wins over the configured key."""
+    key = (api_key or "").strip() or server_api_key()
+    if not key:
         raise ConfigError(
-            "GEMINI_API_KEY is not set. Copy .env.example to .env and add your key "
-            "from https://aistudio.google.com/apikey"
+            "No Gemini API key found. Add your key in the sidebar, or set GEMINI_API_KEY in .env. "
+            "Get a free key at https://aistudio.google.com/apikey"
         )
     model = os.getenv("GEMINI_MODEL", "").strip() or DEFAULT_MODEL
-    return Settings(api_key=api_key, model=model)
+    return Settings(api_key=key, model=model)

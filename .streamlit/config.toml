@@ -1,8 +1,16 @@
 [theme]
+base = "light"
 primaryColor = "#7C3AED"
 backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F5F3FF"
+secondaryBackgroundColor = "#F7F5FF"
 textColor = "#1F2937"
+baseRadius = "0.75rem"
 
 [server]
 maxUploadSize = 30
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

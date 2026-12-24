@@ -82,6 +82,13 @@ def test_missing_api_key(monkeypatch):
         load_settings()
 
 
+def test_user_key_overrides_server_key(monkeypatch):
+    monkeypatch.setattr("quiz_app.config.load_dotenv", lambda: None)
+    monkeypatch.setenv("GEMINI_API_KEY", "server")
+    assert load_settings("  mine  ").api_key == "mine"
+    assert load_settings("").api_key == "server"
+
+
 def test_model_override(monkeypatch):
     monkeypatch.setattr("quiz_app.config.load_dotenv", lambda: None)
     monkeypatch.setenv("GEMINI_API_KEY", "k")

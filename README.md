@@ -8,7 +8,11 @@
 
 Turn photos of your class notes into a **study pack** in seconds: a clean summary, an audio version you can listen to, and an **interactive quiz** that checks your answers and explains each one.
 
-![App screenshot](docs/screenshot.png)
+<!-- LIVE_DEMO -->
+
+| Start screen | Summary | Quiz with score |
+| :---: | :---: | :---: |
+| ![Start screen](docs/home.png) | ![Summary](docs/screenshot.png) | ![Quiz review](docs/quiz.png) |
 
 ## ✨ Features
 
@@ -17,6 +21,9 @@ Turn photos of your class notes into a **study pack** in seconds: a clean summar
 - **Structured AI output**: the quiz is generated as JSON that matches a Pydantic schema, so it can be validated and rendered reliably instead of parsed from free text.
 - **Audio summary**: listen to the summary in English, Bengali or Hindi (gTTS), and download it as MP3.
 - **Downloads**: save the summary as Markdown and the audio as MP3.
+- **Try it without a key**: a built-in example shows the full experience before you add an API key.
+- **Bring your own key**: visitors can paste their own Gemini key. It stays in their session and is never stored.
+- **Polished UI**: custom theme, tabs for summary, quiz and audio, a score ring, a per-question review and a retake button.
 - **Friendly errors**: clear messages for a missing API key, bad images or API failures, with no raw tracebacks.
 
 ## 🧠 How it works
@@ -34,9 +41,12 @@ flowchart LR
 ## 🗂️ Project structure
 
 ```
-├── app.py                 # Streamlit UI
+├── app.py                 # Streamlit page: layout and flow
 ├── quiz_app/
-│   ├── config.py          # settings from environment / .env
+│   ├── ui.py              # styled components (hero, stats, score card…)
+│   ├── static/style.css   # custom styling
+│   ├── sample.py          # built-in example
+│   ├── config.py          # settings from environment / .env / secrets
 │   ├── gemini.py          # Gemini API calls and prompts
 │   ├── models.py          # Pydantic Quiz / Question models
 │   ├── images.py          # upload validation
@@ -71,6 +81,12 @@ Run the app:
 streamlit run app.py
 ```
 
+## ☁️ Deploy (free) on Streamlit Community Cloud
+
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub.
+2. **Create app** → choose this repo, branch `main`, main file `app.py`.
+3. Optional: in **Advanced settings → Secrets**, add `GEMINI_API_KEY = "your_key"` so visitors don't need their own key. Without it, visitors paste their own key in the sidebar.
+
 ## 🧪 Development
 
 ```bash
@@ -85,7 +101,6 @@ ruff format .       # format
 - [ ] PDF upload support
 - [ ] Export the quiz as a printable PDF
 - [ ] Flashcard mode with spaced repetition
-- [ ] Deploy to Streamlit Community Cloud
 
 ## 📄 License
 
